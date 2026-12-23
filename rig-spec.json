@@ -1,0 +1,86 @@
+{
+  "project": "06jadikancerita-luvu",
+  "repo": "jadikancerita/06jadikancerita-luvu",
+  "workflow_mode": "1A_2A+2B_3B_4B",
+  "export": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "logical_canvas": { "width": 540, "height": 960 },
+    "fps": 30,
+    "default_duration_sec": 10.0,
+    "watermark": false,
+    "outro": false
+  },
+  "hooks": {
+    "ready_flag": "window.__rigReady",
+    "set_mode": "window.__setMode(mode)",
+    "set_pose": "window.__setPose(pose)",
+    "set_rig": "window.__setRigData(obj)",
+    "render_at": "window.__renderAt(timeSec)",
+    "render_audio_wav": "window.__renderAudioWav(durationSec)"
+  },
+  "character": {
+    "name": "Bocah Kampung Nakal",
+    "render_method": "procedural_bezierCurveTo_no_tracing_no_images",
+    "ink_style": "variable_width_filled_ribbon_tapered",
+    "locked_rules": [
+      "Peci Madinah wajib lurus sejajar (peciTilt = 0)",
+      "Kepala asimetris 3/4 dengan pipi menonjol dan telinga koma/C",
+      "Mata besar saling menyatu dengan pemotongan kelopak ctx.clip()",
+      "Hidung 3-lobus menindih batas bawah mata",
+      "Gigi depan putih nongol satu",
+      "Singlet putih kusam satu kurva bean tertutup",
+      "Sarung kotak-kotak lilit 3D dengan gulungan pinggang (bukan rok mengembang)",
+      "Lengan dan kaki stik hitam rubber-hose 2-Bone IK termasuk pose sok_polos",
+      "Tangan hitam 5 jari solid",
+      "Sandal jepit gombrong 1 pasang perspektif 3 sudut"
+    ],
+    "ratios_vs_total_height": {
+      "head_plus_peci_iseng": 0.5,
+      "head_width_to_ears_iseng": 0.54,
+      "sarung_width_iseng": 0.32,
+      "sarung_width_kaget": 0.45
+    }
+  },
+  "expressions": {
+    "core_2A": ["iseng", "kaget", "panik", "sok_polos"],
+    "expansion_2B": ["marah", "nangis", "ngantuk", "bingung", "ngunyah", "malu"]
+  },
+  "ik_presets": [
+    "idle_napas",
+    "ngendap",
+    "lari",
+    "lompat",
+    "duduk",
+    "nunduk",
+    "pegang_kepala",
+    "pegang_benda"
+  ],
+  "hand_shapes": ["lima_jari_terbuka", "ngepal", "nunjuk", "tutup_muka"],
+  "props": [
+    "meja",
+    "kursi",
+    "gelas",
+    "piring_sendok",
+    "sandal_putus",
+    "peci_lepas",
+    "hp",
+    "jam_dinding",
+    "jendela",
+    "toa",
+    "kentongan",
+    "ember"
+  ],
+  "backgrounds": [
+    { "id": "rumah", "times": ["pagi", "sore", "malam"] },
+    { "id": "teras_masjid", "times": ["pagi", "sore", "malam"] },
+    { "id": "pos_ronda", "times": ["pagi", "sore", "malam"] }
+  ],
+  "scoring": {
+    "target_score": 8.0,
+    "max_rounds": 4,
+    "min_cooldown_ms": 15000,
+    "rollback_on_drop_or_error": true
+  }
+}

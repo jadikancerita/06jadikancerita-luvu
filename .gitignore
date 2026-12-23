@@ -1,0 +1,7 @@
+node_modules/
+frames/
+out_audio.wav
+candidate.html
+candidate.png
+package.json
+package-lock.json

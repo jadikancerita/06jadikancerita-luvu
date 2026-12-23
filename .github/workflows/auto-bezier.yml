@@ -1,0 +1,111 @@
+name: Auto Bezier Loop
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_html:
+        description: "File HTML sumber rig"
+        required: true
+        default: "index.html"
+      rig_file:
+        description: "File parameter rig JSON"
+        required: true
+        default: "rig-data.json"
+      ref_image:
+        description: "File gambar referensi (png/jpg/webp)"
+        required: true
+        default: "ref.png"
+      inspect_mode:
+        description: "Mode tangkapan untuk evaluasi"
+        type: choice
+        options: ["inspect", "single"]
+        default: "inspect"
+      inspect_pose:
+        description: "Pose jika mode single"
+        type: choice
+        options: ["iseng", "kaget", "panik", "sok_polos"]
+        default: "iseng"
+      max_rounds:
+        description: "Maksimal putaran revisi"
+        required: true
+        default: "4"
+      target_score:
+        description: "Target skor berhenti (0-10)"
+        required: true
+        default: "8"
+      gemini_model:
+        description: "Model Gemini (cek AI Studio jika 404)"
+        required: true
+        default: "gemini-2.5-flash"
+      apply_to_rig_data:
+        description: "Timpa rig-data.json dengan hasil terbaik?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  optimize-rig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright Chromium
+        run: |
+          npm init -y > /dev/null 2>&1 || true
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Jalankan Loop Optimasi rig-data.json
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_HTML: ${{ inputs.target_html }}
+          RIG_FILE: ${{ inputs.rig_file }}
+          REF_IMAGE: ${{ inputs.ref_image }}
+          INSPECT_MODE: ${{ inputs.inspect_mode }}
+          INSPECT_POSE: ${{ inputs.inspect_pose }}
+          MAX_ROUNDS: ${{ inputs.max_rounds }}
+          TARGET_SCORE: ${{ inputs.target_score }}
+          GEMINI_MODEL: ${{ inputs.gemini_model }}
+        run: node loop.mjs
+
+      - name: Terapkan ke rig-data.json (opsional)
+        if: ${{ success() && inputs.apply_to_rig_data }}
+        run: |
+          if [ -f best-rig.json ]; then
+            cp best-rig.json rig-data.json
+          fi
+
+      - name: Upload Artifact hasil
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bezier-result
+          path: |
+            out.png
+            best-rig.json
+            best_score.txt
+            report.json
+          if-no-files-found: ignore
+
+      - name: Commit hasil terbaik ke repo
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in out.png best-rig.json best_score.txt report.json rig-data.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            SCORE=$(cat best_score.txt 2>/dev/null || echo "n/a")
+            git commit -m "auto-bezier: best score ${SCORE}/10 [skip ci]"
+            git push
+          else
+            echo "Tidak ada perubahan baru."
+          fi
