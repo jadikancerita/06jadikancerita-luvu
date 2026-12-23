@@ -84,7 +84,7 @@ function sanitizeRig(cand) {
 }
 
 async function callGemini(parts, maxOutputTokens = 2048) {
-  const url = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(API_KEY)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(API_KEY)}`;
   const body = {
     contents: [{ parts }],
     generationConfig: { temperature: 0.25, responseMimeType: "application/json", maxOutputTokens }
@@ -134,7 +134,7 @@ async function renderRig(browser, port, rigObj, pngOut) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   try {
-    const url = `[http://127.0.0.1](http://127.0.0.1):${port}/${encodeURIComponent(TARGET_HTML)}?rig=${encodeURIComponent(RIG_FILE)}`;
+    const url = `http://127.0.0.1:${port}/${encodeURIComponent(TARGET_HTML)}?rig=${encodeURIComponent(RIG_FILE)}`;
     await page.goto(url, { waitUntil: "load", timeout: 30000 });
     await page.waitForFunction(() => window.__rigReady === true, { timeout: 10000 }).catch(() => page.waitForTimeout(800));
     const b64 = await page.evaluate(({ rig, mode, pose }) => {
