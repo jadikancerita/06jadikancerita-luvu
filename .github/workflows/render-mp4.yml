@@ -99,7 +99,7 @@ jobs:
 
           const browser = await chromium.launch({ headless: true });
           const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-          const url = `[http://127.0.0.1](http://127.0.0.1):${port}/${encodeURIComponent(sourceHtml)}?rig=${encodeURIComponent(rigFile)}`;
+          const url = `http://127.0.0.1:${port}/${encodeURIComponent(sourceHtml)}?rig=${encodeURIComponent(rigFile)}`;
           await page.goto(url, { waitUntil: "load", timeout: 30000 });
           await page.waitForFunction(() => window.__rigReady === true, { timeout: 10000 }).catch(() => page.waitForTimeout(500));
 
