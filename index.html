@@ -263,8 +263,8 @@ fn(t,lit,1);(props||[]).forEach(id=>drawProp(id,t,lit));x.restore()}
 function drawLighting(lit,cam,bg){if(R.green||R.clear||R.mode=='blueprint')return;
 if(lit=='malam'){x.fillStyle='rgba(15,23,42,.30)';x.fillRect(0,0,1080,1920);
 if(!bg||bg=='kamar_kos'){x.save();if(cam)applyCam(cam,1);x.beginPath();x.moveTo(78,398);x.lineTo(402,398);x.lineTo(820,1540);x.lineTo(85,1540);x.closePath();x.fillStyle='rgba(147,197,253,.11)';x.fill();x.restore()}}
-else if(lit=='spot'){x.fillStyle='rgba(9,13,20,.52)';x.fillRect(0,0,1080,1920);x.save();x.beginPath();x.moveTo(290,0);x.lineTo(790,0);x.lineTo(940,1600);x.lineTo(140,1600);x.closePath();x.fillStyle='rgba(254,240,138,.12)';x.fill();x.restore()}
-else if(lit=='gelap'){x.fillStyle='rgba(4,7,14,.80)';x.fillRect(0,0,1080,1920)}}
+else if(lit=='spot'){x.fillStyle='rgba(9,13,20,.50)';x.fillRect(0,0,1080,1920);x.save();x.beginPath();x.moveTo(290,0);x.lineTo(790,0);x.lineTo(940,1600);x.lineTo(140,1600);x.closePath();x.fillStyle='rgba(254,240,138,.18)';x.fill();x.restore()}
+else if(lit=='gelap'){x.fillStyle='rgba(5,9,24,.66)';x.fillRect(0,0,1080,1920)}}
 function sampleExpr(t){const scs=S.ep.scenes||[];if(!scs.length)return EX.Senyum.slice();
 let i=scs.findIndex(s=>t>=s.t_start&&t<s.t_end);if(i<0)i=scs.length-1;
 const sc=scs[i],tgt=EX[sc.ex]||EX.Senyum;if(i===0||sc.trans=='smash'||sc.trans=='hard')return tgt.slice();
@@ -277,7 +277,7 @@ x.setTransform(sw/1080,0,0,sh/1920,0,0);drawWorld(t,bg,lit,mode,props,cam,o.noCa
 x.save();applyCam(cam,1);if(mode=='blueprint'&&!R.green&&!R.clear){try{x.filter='saturate(0.42) contrast(1.16) brightness(1.06)'}catch(_){}}
 drawChar(t,exArr,false,rig,lt);try{x.filter='none'}catch(_){}x.restore();
 if(rig!='v1-bezier'&&(o.move=='whip-pan'||o.trans=='smash')&&lt<.22&&!R.clear)drawSpeedLines(t);
-drawLighting(lit,cam,bg);
+drawLighting(lit,cam,bg);if((lit=='gelap'||lit=='spot')&&!R.green&&!R.clear&&R.mode!='blueprint'){x.save();if(cam)applyCam(cam,1);try{x.filter='none'}catch(_){}drawChar(t,exArr,false,rig,lt);x.restore();if(lit=='gelap'){x.fillStyle='rgba(10,16,36,.22)';x.fillRect(0,0,1080,1920)}}
 if(lit=='gelap'&&!R.green&&!R.clear&&mode!='blueprint'){x.save();applyCam(cam,1);drawChar(t,exArr,true,rig,lt);x.restore()}
 if(mode!='blueprint'&&!R.green&&!R.clear){x.save();applyCam(cam,1.12);(bgFn[bg]||drawRoomBg)(t,lit,2);x.restore()}
 if(R.fx!='none'&&!R.clear){x.save();applyCam(cam,1);drawFx(t,R.fx,(o.idx||0)+1);x.restore()}
