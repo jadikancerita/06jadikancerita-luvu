@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
-<title>Si Peci v3</title>
+<title>Si Peci v3.4 (2.5D)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--bg:#0d0e11;--card:#16181e;--card2:#20232b;--fg:#f3f4f6;--mut:#8d94a3;--bd:rgba(255,255,255,.08);--acc:#ff7a2f;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--on:rgba(255,122,47,.18);--th:44px;color-scheme:dark}
@@ -79,7 +79,7 @@ details>summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;alig
 <div id="optSheet" class="sheet"><div class="sheet-body"><div class="sheet-hd"><strong>Pengaturan Preview</strong><button id="btnCloseOpt" class="sm" type="button">Tutup</button></div>
 <div class="g2"><label class="fld">Resolusi<select id="selRes"><option value="360x640">360p (Hemat)</option><option value="540x960">540p (Tajam)</option></select></label>
 <label class="fld">Mode Putar<select id="selPerf"><option value="smooth">Halus 20fps</option><option value="animatic">Animatic Hemat</option></select></label>
-<label class="fld">Rig Animasi<select id="selRig"><option value="v2-lively">v2-lively</option><option value="v1-bezier">v1-bezier</option></select></label>
+<label class="fld">Rig Animasi<select id="selRig"><option value="v3-25d">v3-25d (2.5D)</option><option value="v2-lively">v2-lively</option><option value="v1-bezier">v1-bezier</option></select></label>
 <label class="fld">Safe-Zone<select id="selSafe"><option value="off">Mati</option><option value="all">3 Platform</option><option value="yt">YT Shorts</option><option value="tt">TikTok</option><option value="ig">IG Reels</option></select></label></div>
 <div class="row" style="margin-top:8px"><button id="chkScale" class="sm" type="button" aria-pressed="false">Grid H</button><button id="chkGreen" class="sm" type="button" aria-pressed="false">Layar hijau</button><button id="chkCap" class="sm" type="button" aria-pressed="true">Caption</button></div>
 <div class="card" style="margin-top:10px;background:var(--bg)"><div id="ambLbl" class="mut" style="margin-bottom:6px">Suasana: malam</div><div id="sfxTestRow" class="row"></div></div>
@@ -93,12 +93,12 @@ details>summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;alig
 <script>
 const cv=document.getElementById('c'),K='#0f0d0c',SK='#cf9363';let x=cv.getContext('2d');
 const ENV_SCALE={H:905,HORIZON_Y:1240,GROUND_Y:1450,CHAR_SCALE:0.72,FLOOR_MIN_Y:1240,FLOOR_MAX_Y:1920,CAPTION_Y:1515};
-const EX={Senyum:[0,1,195,0,0,0,1,0,0,0,0],Ketawa:[1,1,285,0,-20,0,1,0,0,0,0],Kaget:[.85,0,96,0,-62,.06,.52,0,0,0,0],Sedih:[0,-1,150,.22,0,.3,1,0,20,0,0],Marah:[.3,-.8,200,.2,35,-.38,.8,0,0,0,0],Males:[0,.15,150,.5,15,0,1,0,10,0,0],Mikir:[0,.2,110,.08,0,0,1,30,-45,0,-45],Usil:[.35,1,240,0,-10,0,1,0,0,1,0]};
+const EX={Senyum:[0,1,195,0,0,0,1,0,0,0,0],Ketawa:[1,1,285,0,-20,0,1,0,0,0,0],Kaget:[.92,0,92,0,-66,.08,.48,0,0,0,0],Sedih:[0,-1,150,.22,0,.3,1,0,20,0,0],Marah:[.3,-.8,200,.2,35,-.38,.8,0,0,0,0],Males:[0,.15,150,.5,15,0,1,0,10,0,0],Mikir:[0,.2,110,.08,0,0,1,30,-45,0,-45],Usil:[.35,1,240,0,-10,0,1,0,0,1,0]};
 const D=[150,1050,164,1097];
 const PO={Berdiri:[D,D],Lambai:[D,[235,1000,272,875]],Tunjuk:[D,[215,1025,305,975]],Hore:[[235,975,285,850],[235,975,285,850]],Pinggang:[[222,1045,122,1100],[222,1045,122,1100]],Dagu:[D,[215,1070,62,935]]};
 const AN=['Diam','Jalan','Lompat','Joget'],SHOTS=['ws','ms','mcu','cu','ecu'],MOVES=['static','push-in','pull-out','pan','whip-pan','shake'];
 const EASES=['linear','easeOut','easeInOut'],TRANS=['hard','smash'],LIGHTS=['normal','malam','gelap','spot'],BGS=['kamar_kos','kelas','dapur','jalanan'];
-const FXS=['none','stars','sweat','bang','dust'],PROPS=['kabel','kipas','sandal','remot','lego','panci','sakelar'],AMBIENCES=['malam','ruang','angin','hening'],MODES=['normal','blueprint'],RIGS=['v2-lively','v1-bezier'];
+const FXS=['none','stars','sweat','bang','dust'],PROPS=['kabel','kipas','sandal','remot','lego','panci','sakelar'],AMBIENCES=['malam','ruang','angin','hening'],MODES=['normal','blueprint'],RIGS=['v3-25d','v2-lively','v1-bezier'];
 const SFX_MAP={drone:{t:'missing',l:'Drone'},beep:{t:'cc0',l:'Beep'},pop:{t:'cc0',l:'Pop'},klik:{t:'cc0',l:'Klik'},bonk:{t:'cc0',l:'Bonk'},sad:{t:'cc0',l:'Sad'},whoosh:{t:'cc0',l:'Whoosh'},boing:{t:'cc0',l:'Boing'},klotak:{t:'cc0',l:'Klotak'},prang:{t:'cc0',l:'Prang'},plak:{t:'cc0',l:'Plak'},kentut:{t:'missing',l:'Kursi'},bersin:{t:'missing',l:'Bersin'}};
 const DEFAULT_NARRATIVE=`# EP001: Misi Mati Lampu Kamar Kos (Premis 1)
 # bg: kamar_kos | ambience: malam
@@ -109,7 +109,7 @@ Sakelar ditekan, langsung gelap total... KLIK! (gelap) (kaget) (cu) (whip-pan) (
 Langkah pertama: injek colokan charger! DUK! (gelap) (marah) (jalan) (cu) (shake) (bang) (sfx: bonk)
 Nyenggol kipas angin sampe oleng! KLOTAK! (gelap) (kaget) (hore) (lompat) (ecu) (shake) (bintang) (sfx: klotak)
 Jatuh tepat di kasur... tapi wajah nyium remot TV! (malam) (sedih) (dagu) (diam) (ms) (pull-out) (bintang) (sfx: sad)`;
-const R={ex:'Senyum',pose:'Berdiri',anim:'Diam',talk:false,green:false,x:0,mode:'normal',lighting:'normal',fx:'none',caption:'',safe:'off',showCap:true,scaleGuide:false,clear:0,rig:'v2-lively'};
+const R={ex:'Senyum',pose:'Berdiri',anim:'Diam',talk:false,green:false,x:0,y:ENV_SCALE.GROUND_Y,mode:'normal',lighting:'normal',fx:'none',caption:'',safe:'off',showCap:true,scaleGuide:false,clear:0,rig:'v3-25d',lookAt:null};
 function withCtx(ctx,fn){const prev=x;x=ctx;try{fn()}finally{x=prev}}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function lerp(a,b,u){return a+(b-a)*u}
 function depthScale(y){return clamp(1+(y-ENV_SCALE.GROUND_Y)/1600,.72,1.22)}
@@ -139,7 +139,7 @@ p(`M1560,340L1562,600C1555,720 1500,850 1488,970C1475,1125 1580,${j-60} 1735,${j
 both(1900,()=>{p('M1528,470L1605,435L1602,480C1595,545 1564,565 1562,645L1535,635Z','#4a2f22',12)});
 both(1900,r=>{const e=new Path2D('M1615,720C1615,630 1665,563 1737,563C1805,563 1852,630 1852,720C1852,780 1830,825 1793,858C1740,828 1680,820 1640,828C1622,795 1615,760 1615,720Z');
 const c=Math.max(lid,blink?1:0,r&&wink>.5?1:0);x.save();x.clip(e);p(e,'#fbf8ef');
-const px=1778+(r?-lx:lx),py=745+ly;el(px,py,50*pu,65*pu,K);el(px+(r?-16:16),py-23,15*pu,15*pu,'#fff');
+const lk=R.rig==='v3-25d'&&R.lookAt?R.lookAt:[0,0];const px=1778+(r?-lx:lx)+clamp(lk[0],-26,26)*(r?-1:1),py=745+ly+clamp(lk[1],-22,22);el(px,py,50*pu,65*pu,K);el(px+(r?-16:16),py-23,15*pu,15*pu,'#fff');
 if(c>.01){const yy=560+c*295;x.fillStyle=SK;x.fillRect(1590,540,290,yy-540);p(`M1600,${yy-12}Q1737,${yy+22} 1870,${yy-12}`,0,18)}x.restore();if(c<.9)p(e,0,18);else p('M1620,770Q1737,700 1855,770',0,24);
 p('M1617,830C1680,815 1750,832 1808,870M1732,540C1760,532 1790,540 1802,556',0,13);
 x.save();x.translate(1715,478+bdy+(r?rb:0));x.rotate(-brot);x.translate(-1715,-478);p('M1632,518C1668,448 1752,422 1798,462C1803,478 1795,484 1783,481C1740,462 1690,476 1632,518Z',K,8);x.restore()});
@@ -154,15 +154,13 @@ if(R.lighting=='spot'&&!R.green&&!R.clear&&R.mode!='blueprint')p('M1568,325C1680
 function arm(side,a){const m=side?1:-1,S=[644+m*120,998],E=[644+m*a[0],a[1]],H=[644+m*a[2],a[3]];
 p(`M${S}C${E} ${E} ${H}`,0,26);x.save();x.translate(...H);x.rotate(Math.atan2(H[1]-E[1],H[0]-E[0])-Math.PI/2);if(side)x.scale(-1,1);x.translate(-481,-1100);
 p('M468,1096C455,1112 446,1150 460,1166C470,1174 478,1162 478,1150C476,1178 492,1182 498,1172C502,1163 498,1150 500,1140C506,1152 516,1154 517,1142C517,1124 506,1104 495,1096Z',SK,9);x.restore()}
-function drawChar(t,exArr,eyesOnly,rig,lt){x.save();x.translate(540+R.x,ENV_SCALE.GROUND_Y);
+function evalRig(t,lt,rig,anim,ex){const v25=rig==='v3-25d',lv=rig!=='v1-bezier',ant=lv&&anim==='Lompat'&&lt<.18?lt/.18:0;const jump=anim==='Lompat'?(ant>0?0:Math.abs(Math.sin(t*4))*90):0;const sway=anim==='Joget'?Math.sin(t*5)*24:0;const b=anim==='Jalan'?-Math.abs(Math.cos(t*6))*14:Math.sin(t*2.2)*(v25?6:lv?5:4);const sq=lv?(ant>0?-.09:anim==='Lompat'?(jump>40?.07:-.06):Math.sin(t*2.2)*(v25?.022:.015)):0;const lean=lv?(anim==='Jalan'?Math.sin(t*6)*(v25?.045:.035):ex==='Kaget'?-.055:ex==='Marah'?.045:ex==='Mikir'?.03:0):0;const ds=v25?depthScale(R.y||ENV_SCALE.GROUND_Y):1;return{v25,lv,ant,jump,sway,b,sq,lean,ds}}
+function drawChar(t,exArr,eyesOnly,rig,lt){x.save();const ry=R.y||ENV_SCALE.GROUND_Y;x.translate(540+R.x,ry);
 const bpS=R.mode=='blueprint'&&!eyesOnly&&!R.green&&!R.clear?.62:1;
 if(bpS<1)el(0,-240,210,270,'rgba(56,189,248,.11)');
-const A=R.anim,s=Math.sin(t*6),lv=rig!='v1-bezier',ant=lv&&A=='Lompat'&&lt<.18?lt/.18:0;
-const jump=A=='Lompat'?(ant>0?0:Math.abs(Math.sin(t*4))*90):0,sway=A=='Joget'?Math.sin(t*5)*24:0,b=A=='Jalan'?-Math.abs(Math.cos(t*6))*14:Math.sin(t*2.2)*(lv?5:4);
-const sq=lv?(ant>0?-.09:A=='Lompat'?(jump>40?.06:-.05):Math.sin(t*2.2)*.015):0;
-const lean=lv?(A=='Jalan'?Math.sin(t*6)*.035:R.ex=='Kaget'?-.045:R.ex=='Marah'?.04:R.ex=='Mikir'?.025:0):0;
-if(!R.green&&!R.clear&&!eyesOnly)el(0,6,145*bpS*(1-jump*.003),24*bpS,R.lighting=='malam'?'rgba(9,13,26,.34)':'rgba(15,13,12,.22)');
-x.scale((1-sq)*ENV_SCALE.CHAR_SCALE*bpS,(1+sq)*ENV_SCALE.CHAR_SCALE*bpS);x.rotate(lean);x.translate(-644,-1345);
+const A=R.anim,s=Math.sin(t*6),{v25,lv,jump,sway,b,sq,lean,ds}=evalRig(t,lt,rig,A,R.ex);
+if(!R.green&&!R.clear&&!eyesOnly){const shW=145*bpS*ds*(1-jump*.0035),shH=24*bpS*ds*(1-jump*.002);el(0,6,shW,shH,R.lighting=='malam'?'rgba(9,13,26,.38)':'rgba(15,13,12,.24)')}
+x.scale((1-sq)*ENV_SCALE.CHAR_SCALE*bpS*ds,(1+sq)*ENV_SCALE.CHAR_SCALE*bpS*ds);x.rotate(lean);x.translate(-644,-1345);
 if(eyesOnly){x.translate(sway,-jump+b);x.translate(644,890);x.rotate(Math.sin(t*1.7)*.025+(A=='Joget'?s*.09:0)+(R.ex=='Mikir'?.07:0)+(lv&&R.ex=='Kaget'?-.04:0));x.translate(-644,-890);x.translate(644,510);x.scale(.667,.667);x.translate(-1900,-720);p('M1535,360C1575,222 1715,140 1890,134',0,20,'rgba(147,197,253,.62)');p('M1562,430L1562,600C1555,720 1500,850 1488,970C1484,1045 1510,1115 1568,1165',0,15,'rgba(147,197,253,.46)');both(1900,r=>{el(1737,715,96,110,'#fbf8ef',K,6);el(1760+(r?-exArr[7]:exArr[7])*.5,730+exArr[8]*.5,36*exArr[6],46*exArr[6],K)});x.restore();return}
 x.translate(0,-jump);[0,1].forEach(i=>{const m=i?1:-1,up=A=='Jalan'?Math.max(0,m*s)*55:jump*.25,hx=644+m*61,fx=644+m*61+(A=='Jalan'?m*up*.3:0),kn=hx+m*(up*.5+Math.abs(sway)*.3);
 p(`M${hx+sway},1200C${kn},1240 ${kn},${1270-up*.5} ${fx},${1308-up}`,0,26);
@@ -325,7 +323,7 @@ withCtx(ctx,()=>{draw(mid,{idx:i,bg:sc.bg||S.ep.bg||'kamar_kos',props:sc.props||
 Object.assign(R,bak);manualMode=bakM}
 function pick(lo,map){for(const[re,val]of map)if(re.test(lo))return val;return null}
 function matchKey(tags,list){for(const t of tags){const f=list.find(k=>k.toLowerCase()===t);if(f)return f}return null}
-function parseNarrative(raw,overrides){const lines=String(raw||'').split(/\r?\n/),ovs=overrides||{};let id='EP001',title='Episode Baru',bg='kamar_kos',amb='malam',rigVer='v2-lively';const beats=[];
+function parseNarrative(raw,overrides){const lines=String(raw||'').split(/\r?\n/),ovs=overrides||{};let id='EP001',title='Episode Baru',bg='kamar_kos',amb='malam',rigVer='v3-25d';const beats=[];
 for(const ln0 of lines){const ln=ln0.trim();if(!ln)continue;if(ln.startsWith('#')){const hm=ln.match(/EP\d+/i);if(hm)id=hm[0].toUpperCase();const tm=ln.match(/#.*?:\s*([^|(]+)/);if(tm&&!/bg:|ambience:/i.test(tm[1]))title=tm[1].trim();
 const bm=ln.match(/bg:\s*([a-z_]+)/i);if(bm&&BGS.includes(bm[1].toLowerCase()))bg=bm[1].toLowerCase();const am=ln.match(/ambience:\s*([a-z]+)/i);if(am&&AMBIENCES.includes(am[1].toLowerCase()))amb=am[1].toLowerCase();continue}beats.push(ln)}
 let curT=0;const scenes=beats.map((ln,i)=>{const tags=[];ln.replace(/\(([^)]+)\)/g,(_,g)=>{tags.push(g.trim().toLowerCase());return''});
@@ -608,5 +606,5 @@ $('impBak').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const 
 $('btnResetAll').onclick=()=>{if(!confirm('Reset data lokal ke EP001 default?'))return;try{localStorage.removeItem(KEY)}catch(_){}S.nar=DEFAULT_NARRATIVE;S.overrides={};S.locked=false;S.logs=[];S.passCount=0;loadEP(parseNarrative(S.nar,{}))};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlay()});
 loadS();if(!S.ep)S.ep=parseNarrative(S.nar,S.overrides);renderManual();loadEP(S.ep);if(!window.TEST)AUD.init();showTab('Sb');
-window.STUDIO={ENV_SCALE,EX,PO,AN,SHOTS,MOVES,BGS,PROPS,RIGS,KEY,demoNar:DEFAULT_NARRATIVE,parseNarrative,validateEP,draw,renderAt,renderPanel,computeInsights,renderThumb,loadEP,showTab,stopLoop,state:S};
+window.STUDIO={ENV_SCALE,EX,PO,AN,SHOTS,MOVES,BGS,PROPS,RIGS,KEY,demoNar:DEFAULT_NARRATIVE,evalRig,parseNarrative,validateEP,draw,renderAt,renderPanel,computeInsights,renderThumb,loadEP,showTab,stopLoop,state:S};
 </script></body></html>
