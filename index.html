@@ -111,6 +111,8 @@ Nyenggol kipas angin sampe oleng! KLOTAK! (gelap) (kaget) (hore) (lompat) (ecu) 
 Jatuh tepat di kasur... tapi wajah nyium remot TV! (malam) (sedih) (dagu) (diam) (ms) (pull-out) (bintang) (sfx: sad)`;
 const R={ex:'Senyum',pose:'Berdiri',anim:'Diam',talk:false,green:false,x:0,y:ENV_SCALE.GROUND_Y,angle:'front',mode:'normal',lighting:'normal',fx:'none',caption:'',safe:'off',showCap:true,scaleGuide:false,clear:0,rig:'v3-25d',lookAt:null};
 const SOCKETS={sakelar:[161,914],kipas:[240,1150],kabel:[390,1490],remot:[785,1135],sandal:[765,1530]};
+const HAND_SWAPS={Berdiri:'santai',Lambai:'buka',Tunjuk:'tunjuk',Hore:'buka',Pinggang:'genggam',Dagu:'tunjuk'};
+function buildEvents(ep){const ev=[];(ep.scenes||[]).forEach((sc,i)=>{ev.push({time:sc.t_start,actor:'si_peci',action:sc.anim.toLowerCase(),pose:sc.pose,target:(sc.props||[])[0]||null,scene:i+1});if(sc.lighting==='gelap')ev.push({time:Number((sc.t_start+.05).toFixed(2)),target:'room_light',action:'turn_off',scene:i+1})});return ev}
 function solveIK2(sx,sy,tx,ty,l1,l2,dir=1){const dx=tx-sx,dy=ty-sy,d=Math.max(1,Math.min(l1+l2-1,Math.hypot(dx,dy)));const a=(l1*l1+d*d-l2*l2)/(2*l1*d);const ang=Math.atan2(dy,dx)+dir*Math.acos(clamp(a,-1,1));return[sx+Math.cos(ang)*l1,sy+Math.sin(ang)*l1]}
 function propState(id,lit,hit,lt){const dp=Math.exp(-lt*3);if(id==='sakelar')return{on:lit!=='gelap'};if(id==='kipas')return{wobble:hit?Math.sin(lt*26)*dp*.24:0};return{active:!!hit}}
 function withCtx(ctx,fn){const prev=x;x=ctx;try{fn()}finally{x=prev}}
@@ -142,14 +144,14 @@ p(`M1560,340L1562,600C1555,720 1500,850 1488,970C1475,1125 1580,${j-60} 1735,${j
 both(1900,()=>{p('M1528,470L1605,435L1602,480C1595,545 1564,565 1562,645L1535,635Z','#4a2f22',12)});
 both(1900,r=>{const e=new Path2D('M1615,720C1615,630 1665,563 1737,563C1805,563 1852,630 1852,720C1852,780 1830,825 1793,858C1740,828 1680,820 1640,828C1622,795 1615,760 1615,720Z');
 const c=Math.max(lid,blink?1:0,r&&wink>.5?1:0);x.save();x.clip(e);p(e,'#fbf8ef');
-const lk=R.rig==='v3-25d'&&R.lookAt?R.lookAt:[0,0];const apx=R.rig==='v3-25d'?(R.angle==='side'?18:R.angle==='front_3_4'?9:0):0;const px=1778+(r?-lx:lx)+apx+clamp(lk[0],-26,26)*(r?-1:1),py=745+ly+clamp(lk[1],-22,22);el(px,py,50*pu,65*pu,K);el(px+(r?-16:16),py-23,15*pu,15*pu,'#fff');
+const lk=R.rig==='v3-25d'&&R.lookAt?R.lookAt:[0,0];const apx=R.rig==='v3-25d'?(R.angle==='side'?18:R.angle==='front_3_4'?9:R.angle==='back_3_4'?-9:0):0;const px=1778+(r?-lx:lx)+apx+clamp(lk[0],-26,26)*(r?-1:1),py=745+ly+clamp(lk[1],-22,22);el(px,py,50*pu,65*pu,K);el(px+(r?-16:16),py-23,15*pu,15*pu,'#fff');
 if(c>.01){const yy=560+c*295;x.fillStyle=SK;x.fillRect(1590,540,290,yy-540);p(`M1600,${yy-12}Q1737,${yy+22} 1870,${yy-12}`,0,18)}x.restore();if(c<.9)p(e,0,18);else p('M1620,770Q1737,700 1855,770',0,24);
 p('M1617,830C1680,815 1750,832 1808,870M1732,540C1760,532 1790,540 1802,556',0,13);
 x.save();x.translate(1715,478+bdy+(r?rb:0));x.rotate(-brot);x.translate(-1715,-478);p('M1632,518C1668,448 1752,422 1798,462C1803,478 1795,484 1783,481C1740,462 1690,476 1632,518Z',K,8);x.restore()});
 p('M1855,890C1826,893 1828,937 1860,936L1878,924M1922,924L1940,936C1972,937 1974,893 1945,890M1872,876Q1900,866 1928,876',0,14);
 el(2216,888,34,24,'#8a5a3999');el(2243,942,10,10,'#8a5a39');
 mouth(o,s,w);p(`M1822,${j-78}Q1900,${j-45} 1978,${j-78}`,0,13);
-p('M1545,365C1580,225 1720,132 1900,130C2080,132 2222,225 2262,368Z','#232322',18);p('M1862,132C1862,106 1940,106 1940,132Z','#232322',14);
+const pLag=R.rig==='v3-25d'?Math.sin(t*6-.5)*(R.anim==='Lompat'?12:R.anim==='Jalan'?6:1.5):0;x.save();x.translate(pLag,0);p('M1545,365C1580,225 1720,132 1900,130C2080,132 2222,225 2262,368Z','#232322',18);x.restore();p('M1862,132C1862,106 1940,106 1940,132Z','#232322',14);
 p('M1900,135V272M1780,155C1722,200 1692,250 1686,292M2020,155C2080,200 2115,248 2122,302',0,9);
 p('M1495,482C1490,425 1510,390 1545,360C1640,300 1760,275 1900,272C2040,275 2170,300 2265,362C2300,395 2320,440 2312,492C2312,510 2300,516 2285,505C2180,420 2050,385 1900,382C1750,385 1620,420 1525,505C1505,520 1495,508 1495,482Z','#272726',18);
 if(R.lighting=='malam'&&!R.green&&!R.clear&&R.mode!='blueprint'){p('M1535,360C1575,222 1715,140 1890,134',0,22,'rgba(147,197,253,.78)');p('M1562,430L1562,600C1555,720 1500,850 1488,970C1484,1045 1510,1115 1568,1165',0,16,'rgba(147,197,253,.52)')}
@@ -348,7 +350,7 @@ let sfx='';for(const tg of tags){const sm=tg.match(/sfx:\s*([a-z0-9_]+)/);if(sm&
 if(!sfx)sfx=pick(lo,[[/klik/,'klik'],[/klotak/,'klotak'],[/duk|bonk|injek/,'bonk'],[/beep|radar/,'beep'],[/drone|pov/,'drone'],[/sad|nyium|apes/,'sad'],[/prang|panci/,'prang'],[/plak|sandal/,'plak'],[/pop|aman|pede/,'pop']])||'';
 const sc={t_start:Number(curT.toFixed(2)),t_end:Number((curT+dur).toFixed(2)),ex,pose,anim,talk:tags.includes('bicara')||/"/.test(cap),x:mode=='blueprint'?-265:0,mode,lighting,shot,move,ease:move=='pan'?'easeInOut':'easeOut',trans,fx,bg,props,caption:cap,sfx_cue:sfx};
 if(ovs[i])Object.assign(sc,ovs[i]);curT=sc.t_end;return sc});
-return{id,title,bg,ambience:amb,rig_ver:rigVer,seed:42,scenes}}
+const epOut={id,title,bg,ambience:amb,rig_ver:rigVer,seed:42,scenes};epOut.events=buildEvents(epOut);return epOut}
 function validateEP(ep){const errs=[];if(!ep||typeof ep!='object')return{ok:false,errs:['JSON harus objek'],dur:0};
 if(!ep.id||!Array.isArray(ep.scenes)||!ep.scenes.length)return{ok:false,errs:['id dan scenes wajib ada'],dur:0};
 let prev=0;ep.scenes.forEach((s,i)=>{const tag='#'+(i+1)+': ';if(typeof s.t_start!='number'||typeof s.t_end!='number'||s.t_end<=s.t_start)errs.push(tag+'t_end<=t_start');else if(s.t_start<prev-.01)errs.push(tag+'tumpang tindih waktu');
@@ -609,5 +611,5 @@ $('impBak').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const 
 $('btnResetAll').onclick=()=>{if(!confirm('Reset data lokal ke EP001 default?'))return;try{localStorage.removeItem(KEY)}catch(_){}S.nar=DEFAULT_NARRATIVE;S.overrides={};S.locked=false;S.logs=[];S.passCount=0;loadEP(parseNarrative(S.nar,{}))};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlay()});
 loadS();if(!S.ep)S.ep=parseNarrative(S.nar,S.overrides);renderManual();loadEP(S.ep);if(!window.TEST)AUD.init();showTab('Sb');
-window.STUDIO={ENV_SCALE,EX,PO,AN,SHOTS,MOVES,BGS,PROPS,RIGS,SOCKETS,KEY,demoNar:DEFAULT_NARRATIVE,evalRig,solveIK2,propState,parseNarrative,validateEP,draw,renderAt,renderPanel,computeInsights,renderThumb,loadEP,showTab,stopLoop,state:S};
+window.STUDIO={ENV_SCALE,EX,PO,AN,SHOTS,MOVES,BGS,PROPS,RIGS,SOCKETS,HAND_SWAPS,KEY,demoNar:DEFAULT_NARRATIVE,evalRig,solveIK2,propState,buildEvents,parseNarrative,validateEP,draw,renderAt,renderPanel,computeInsights,renderThumb,loadEP,showTab,stopLoop,state:S};
 </script></body></html>
