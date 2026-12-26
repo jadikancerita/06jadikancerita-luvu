@@ -455,7 +455,7 @@ document.getElementById('btnAutoSp').onclick=()=>this.autoSplit();
 document.getElementById('btnTapSync').onclick=()=>this.tapSync();
 document.getElementById('selEqMood').onchange=e=>this.setMood(e.target.value);
 document.getElementById('chkCutDark').onchange=e=>{this.cutOnDark=Boolean(e.target.checked)};
-this.refreshUi()}};if(typeof window!=='undefined'&&!window.TEST)AUD.init();/*END_AUD*/
+this.refreshUi()}};/*END_AUD*/
 function pickThumbText(ep){const id=(ep.title||'').toUpperCase();if(/MATI LAMPU|GELAP/.test(id))return['MATI LAMPU!','HAFAL JALUR?','AUTO APES!'];
 if(/KELAS|KURSI/.test(id))return['HENING PECAH!','SIAPA TUH?','PANIK PARAH!'];if(/MI GORENG|DAPUR/.test(id))return['MISI JAM 2!','KETAHUAN!','AUTO KAKU!'];
 return['GAK NYANGKA!','RENCANA AMAN?','AKHIRNYA APES!']}
@@ -577,6 +577,6 @@ $('btnExpBak').onclick=()=>{const a=document.createElement('a');a.href=URL.creat
 $('impBak').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.ep&&validateEP(d.ep).ok){S.nar=d.nar||DEFAULT_NARRATIVE;S.overrides=d.overrides||{};S.locked=!!d.locked;S.logs=d.logs||[];S.passCount=Number(d.passCount)||0;loadEP(d.ep)}}catch(err){alert('Backup invalid: '+err.message)}};
 $('btnResetAll').onclick=()=>{if(!confirm('Reset data lokal ke EP001 default?'))return;try{localStorage.removeItem(KEY)}catch(_){}S.nar=DEFAULT_NARRATIVE;S.overrides={};S.locked=false;S.logs=[];S.passCount=0;loadEP(parseNarrative(S.nar,{}))};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlay()});
-loadS();if(!S.ep)S.ep=parseNarrative(S.nar,S.overrides);renderManual();loadEP(S.ep);showTab('Sb');
+loadS();if(!S.ep)S.ep=parseNarrative(S.nar,S.overrides);renderManual();loadEP(S.ep);if(!window.TEST)AUD.init();showTab('Sb');
 window.STUDIO={ENV_SCALE,EX,PO,AN,SHOTS,MOVES,BGS,PROPS,RIGS,KEY,demoNar:DEFAULT_NARRATIVE,parseNarrative,validateEP,draw,renderAt,renderPanel,computeInsights,renderThumb,loadEP,showTab,stopLoop,state:S};
 </script></body></html>
